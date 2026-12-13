@@ -10,7 +10,7 @@ COPY internal ./internal
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/api ./cmd/api
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN adduser -D -u 10001 app
 COPY --from=builder /out/api /usr/local/bin/api
 USER app
